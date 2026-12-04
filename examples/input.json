@@ -1,0 +1,31 @@
+{
+  "now": 20,
+  "node": {"name": "node-a", "version": "v1.18.9", "profile_sync": {"strict": 100}},
+  "profiles": {
+    "strict": {
+      "defaultAction": "SCMP_ACT_ERRNO",
+      "syscalls": {
+        "read": "SCMP_ACT_ALLOW",
+        "write": "SCMP_ACT_ALLOW",
+        "openat": "SCMP_ACT_ALLOW",
+        "exit_group": "SCMP_ACT_ALLOW"
+      }
+    }
+  },
+  "pods": [
+    {
+      "name": "web",
+      "started_at": 0,
+      "containers": [
+        {
+          "name": "app",
+          "seccompProfile": {"type": "Localhost", "localhostProfile": "strict"},
+          "observed_syscalls": ["read", "ptrace", "mount"]
+        }
+      ]
+    }
+  ],
+  "restart_events": [
+    {"pod": "web", "container": "app", "time": 10}
+  ]
+}
